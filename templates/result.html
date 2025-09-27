@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Resultado OCR</title>
+  </head>
+  <body>
+    <h2>Resultados de {{ file }}</h2>
+
+    <h3>Texto detectado:</h3>
+    <pre>{{ text }}</pre>
+
+    <h3>Validación de promedios por materia:</h3>
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>Línea</th>
+        <th>Notas</th>
+        <th>Promedio declarado</th>
+        <th>Promedio calculado</th>
+        <th>Estado</th>
+      </tr>
+      {% for row in grades_report %}
+      <tr>
+        <td>{{ row.line }}</td>
+        <td>{{ row.grades }}</td>
+        <td>{{ row.declared_avg }}</td>
+        <td>{{ row.real_avg }}</td>
+        <td>{% if row.ok %}✅ Correcto{% else %}❌ Error{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <a href="{{ url_for('upload_file') }}">Volver</a>
+  </body>
+</html>
